@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Daftar Lomba</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .daftar {
+            max-width: 640px;
+            margin: auto;
+            padding: 32px 16px;
+            font-family: var(--font-2, system-ui)
+        }
+
+        .daftar form,
+        .daftar fieldset {
+            display: grid;
+            gap: 18px
+        }
+
+        .daftar [hidden] {
+            display: none
+        }
+
+        .daftar fieldset {
+            border: 0;
+            padding: 0;
+            margin: 0;
+            min-width: 0
+        }
+
+        .daftar label {
+            display: grid;
+            gap: 6px;
+            font-weight: 600
+        }
+
+        .daftar input:not([type=radio]),
+        .daftar select,
+        .daftar textarea {
+            font: inherit;
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #777;
+            border-radius: 10px;
+            background: #fff;
+            color: #121212
+        }
+
+        .daftar .pilihan label {
+            display: flex;
+            gap: 8px;
+            font-weight: 400
+        }
+
+        .daftar small {
+            font-weight: 400
+        }
+
+        .daftar button {
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 14px;
+            border: 0;
+            border-radius: 99px;
+            background: #121212;
+            color: #fff;
+            cursor: pointer
+        }
+
+        .pesan {
+            padding: 12px;
+            border: 2px solid;
+            border-radius: 10px
+        }
+    </style>
+</head>
+
+<body>
+    <header id="nav" data-8b-section="navigation">
+        <div class="nav-bar">
+            <a class="nav-logo" href="#process" aria-label="Semarak Ramadhan MMS 2027, back to top">
+                <span class="m-text-3">Semarak رمضان!</span>
+                <svg viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M3 6c18-4 30 3 48 0s34-4 66 1" />
+                </svg>
+            </a>
+            <nav class="nav-links" aria-label="Main"><a class="m-link" href="#crew"><span
+                        class="m-link__label">Syarat</span></a><a class="m-link" href="#drops"><span
+                        class="m-link__label">Timeline</span></a><a class="m-link" href="#contact"><span
+                        class="m-link__label">Kontak</span></a></nav>
+            <div class="nav-tools">
+                <a class="m-btn nav-cta" href="/daftar">Daftar</a>
+                <button class="m-btn-3 nav-menu" type="button" aria-label="Open menu" aria-expanded="false"
+                    aria-controls="nav-sheet"><svg viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M3 6h14M3 10h14M3 14h14" />
+                    </svg></button>
+            </div>
+        </div>
+        <div class="nav-sheet" id="nav-sheet" aria-label="Menu">
+            <button class="m-btn-3 nav-close" type="button" aria-label="Close menu"><svg viewBox="0 0 20 20"
+                    aria-hidden="true">
+                    <path d="M5 5l10 10M15 5 5 15" />
+                </svg></button><a class="m-text-2" href="#crew">Syarat</a><a class="m-text-2"
+                href="#drops">Timeline</a><a class="m-text-2" href="#contact">Kontak</a><a class="m-text-2"
+                href="/daftar">Daftar</a>
+        </div>
+    </header>
+    <main class="daftar">
+        <h1>Pendaftaran Lomba</h1>
+        <form method="post" enctype="multipart/form-data">
+            <label>Lomba yang diikuti
+                <select name="lomba" id="lomba" required>
+                    <option value="">Pilih lomba</option>
+                    <option value="anak">Tahfidz Anak</option>
+                    <option value="dewasa">Tahfidz Dewasa</option>
+                    <option value="cc">Cerdas Cermat</option>
+                </select>
+            </label>
+            <label>Nama lengkap <input name="nama" required></label>
+            <label>No. WhatsApp <input type="tel" name="whatsapp" required></label>
+            <label>Usia <input type="number" name="usia" min="1" max="100" required></label>
+
+            <fieldset data-untuk="anak" hidden disabled>
+                <label>Nama panggilan <input name="panggilan" required></label>
+                <label>Nama pendamping <input name="pendamping" required></label>
+                <label>Asal sekolah/lembaga <input name="sekolah" required></label>
+            </fieldset>
+
+            <fieldset data-untuk="dewasa" hidden disabled>
+                <label>Pekerjaan/kesibukan saat ini <input name="pekerjaan" required></label>
+                <label>Pendidikan terakhir <input name="pendidikan" required></label>
+            </fieldset>
+
+            <fieldset data-untuk="anak dewasa" hidden disabled>
+                <label>Jumlah hafalan <input name="hafalan" placeholder="contoh: 2 juz" required></label>
+                <label>Sertifikat capaian hafalan
+                    <small>Sertifikat tahfidz, sanad, syahadah/ijazah tahfidz, atau catatan hafalan/kartu mutaba'ah
+                        (PDF/JPG/PNG)</small>
+                    <input type="file" name="sertifikat" accept=".pdf,.jpg,.jpeg,.png" required>
+                </label>
+                <label>Rekaman suara asli (voice note)
+                    <small>Lantunkan <b id="ayat"></b> dengan tartil dan jelas, tanpa efek suara atau proses
+                        editing.</small>
+                    <input type="file" name="suara" accept="audio/*,.opus,.ogg,.m4a,.mp3,.wav" required>
+                </label>
+            </fieldset>
+
+            <fieldset data-untuk="cc" hidden disabled>
+                <label>Apakah kamu punya Instagram, Zoom, dan WhatsApp? Jelaskan singkat.
+                    <textarea name="aplikasi" rows="3" required></textarea>
+                </label>
+            </fieldset>
+
+            <fieldset class="pilihan">
+                <p><b>Apakah bersedia mengikuti syarat ketentuan, rangkaian kegiatan lomba, dan menerima semua keputusan
+                        juri?</b></p>
+                <label><input type="radio" name="setuju" value="ya" required> Bersedia</label>
+                <label><input type="radio" name="setuju" value="tidak"> Tidak bersedia</label>
+            </fieldset>
+            <button>Kirim pendaftaran</button>
+        </form>
+    </main>
+    <script>
+        const lomba = document.getElementById('lomba');
+        function atur() {
+            document.querySelectorAll('[data-untuk]').forEach(f => {
+                f.hidden = f.disabled = !f.dataset.untuk.split(' ').includes(lomba.value);
+            });
+            document.getElementById('ayat').textContent = lomba.value === 'anak' ? 'QS. Al-Mursalat ayat 1-19' : 'QS. Maryam ayat 1-5';
+        }
+        lomba.addEventListener('change', atur);
+        atur();
+    </script>
+    <script>
+        const sheet = document.querySelector('.nav-sheet');
+        document.querySelector('.nav-menu').onclick = () => sheet.setAttribute('data-open', '');
+        document.querySelector('.nav-close').onclick = () => sheet.removeAttribute('data-open');
+    </script>
+</body>
+
+</html>
