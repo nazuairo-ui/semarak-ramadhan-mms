@@ -421,28 +421,6 @@
         text-decoration: none;
     }
 
-    .m-link__line {
-        width: 100%;
-        height: 8px;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 2.4;
-        stroke-linecap: round;
-        stroke-dasharray: 140;
-        stroke-dashoffset: 92;
-        transition: stroke-dashoffset .5s ease;
-    }
-
-    @media (hover: hover) {
-        .m-link:hover .m-link__line {
-            stroke-dashoffset: 0;
-        }
-    }
-
-    .m-link:focus-visible .m-link__line {
-        stroke-dashoffset: 0;
-    }
-
     .m-sticker {
         --m-sticker-shape: polygon(3% 5%, 19% 2%, 35% 4%, 52% 0%, 70% 3%, 88% 1%, 98% 7%, 96% 26%, 100% 45%, 97% 63%, 99% 82%, 95% 98%, 75% 96%, 55% 100%, 36% 97%, 17% 99%, 2% 96%, 4% 76%, 0% 57%, 3% 38%, 1% 20%);
         position: relative;
@@ -540,23 +518,6 @@
 
     #nav .nav-links a {
         text-decoration: none;
-    }
-
-    #nav .nav-links .m-link__line {
-        position: absolute;
-        left: 0;
-        top: 100%;
-        stroke-dashoffset: 140;
-    }
-
-    #nav .nav-links .m-link:focus-visible .m-link__line {
-        stroke-dashoffset: 0;
-    }
-
-    @media (hover: hover) {
-        #nav .nav-links .m-link:hover .m-link__line {
-            stroke-dashoffset: 0;
-        }
     }
 
     #nav .nav-tools {
@@ -1026,23 +987,6 @@
 }
 
 @layer sections {
-    #contact {
-        position: relative;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        grid-template-areas: "say say" "tapes photo";
-        gap: 28px 56px;
-        padding: var(--space-2) var(--space-1);
-        overflow-x: clip;
-    }
-
-    #contact .ct-say {
-        grid-area: say;
-        font-size: min(30vw, calc((100vw - 2 * var(--space-1)) / (var(--len) * .7)));
-        line-height: .82;
-        transform-origin: 0 0;
-    }
-
     #contact .ct-say svg {
         display: inline-block;
         width: .5em;
@@ -1050,41 +994,6 @@
         fill: var(--color-4);
         stroke: var(--color-2);
         stroke-width: 1.2;
-    }
-
-    #contact .ct-tapes {
-        grid-area: tapes;
-        display: grid;
-        gap: 14px;
-        align-content: start;
-        justify-items: start;
-    }
-
-    #contact .ct-tapes .m-tape {
-        display: grid;
-        gap: 2px;
-        padding: 14px 22px 16px;
-        background: var(--color-6);
-    }
-
-    #contact .ct-tapes .m-tape:nth-child(odd) {
-        transform: rotate(-2deg);
-    }
-
-    #contact .ct-tapes .m-tape:nth-child(even) {
-        transform: rotate(1.5deg);
-        margin-left: 6%;
-    }
-
-    #contact .ct-tapes .m-text-5 {
-        color: var(--color-8);
-    }
-
-    @media (max-width: 899px) {
-        #contact {
-            grid-template-columns: minmax(0, 1fr);
-            grid-template-areas: "say" "photo" "tapes";
-        }
     }
 }
 
@@ -1333,41 +1242,9 @@
         view-timeline-inset: 0;
     }
 
-    [data-8b-live] #contact .ct-say,
-    [data-8b-live] #contact .ct-tapes>li {
-        animation-timeline: --contact-t1;
-        animation-fill-mode: both;
-        transform: none;
-    }
-
-    [data-8b-live] #contact .ct-say {
-        animation-range: cover 10vh cover calc(44.6429% - 3.3929vh);
-        animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1);
-    }
-
     [data-8b-live] #contact .ct-tapes>li {
         animation-range: cover calc(8.9286% + 3.5714% * var(--i) + 7.3214vh - 1.0714vh * var(--i)) cover calc(35.7143% + 3.5714% * var(--i) - 0.7143vh - 1.0714vh * var(--i));
         animation-timing-function: linear;
-    }
-
-    @keyframes contact-h2-ct-say-scale-d {
-        0% {
-            scale: 2.3;
-        }
-
-        100% {
-            scale: 1;
-        }
-    }
-
-    @keyframes contact-h2-ct-say-scale-m {
-        0% {
-            scale: 1.7;
-        }
-
-        100% {
-            scale: 1;
-        }
     }
 
     @keyframes contact-li-m-tape-translate-d {
@@ -1431,10 +1308,6 @@
     }
 
     @media (min-width: 900px) {
-        [data-8b-live] #contact .ct-say {
-            animation-name: contact-h2-ct-say-scale-d;
-        }
-
         [data-8b-live] #contact .ct-tapes>li:nth-of-type(2n+1) {
             animation-name: contact-li-m-tape-translate-d, contact-li-m-tape-rotate;
         }
@@ -1445,10 +1318,6 @@
     }
 
     @media (max-width: 899px) {
-        [data-8b-live] #contact .ct-say {
-            animation-name: contact-h2-ct-say-scale-m;
-        }
-
         [data-8b-live] #contact .ct-tapes>li:nth-of-type(2n+1) {
             animation-name: contact-li-m-tape-translate-m, contact-li-m-tape-rotate;
         }
@@ -1459,7 +1328,6 @@
     }
 }
 
-/* ===== tema sage + pink ===== */
 #nav .m-btn.nav-cta,
 .pr-actions .m-btn {
     background: var(--color-5);
@@ -1528,15 +1396,6 @@
     border: 1.5px solid var(--color-4);
 }
 
-#contact {
-    grid-template-areas: "say" "tapes";
-    grid-template-columns: minmax(0, 1fr);
-}
-
-#contact .m-tape:nth-child(even) {
-    background: #f9dbe3;
-}
-
 #footer {
     display: flex;
     flex-wrap: wrap;
@@ -1566,4 +1425,65 @@ main.daftar h1 {
 
 main.daftar button {
     background: var(--color-2);
+}
+
+/* ===== kontak (di tengah) ===== */
+#contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 80px var(--space-1);
+    text-align: center;
+    overflow-x: clip;
+}
+
+#contact .ct-say {
+    font-size: 72px;
+    line-height: .9;
+}
+
+#contact .ct-tapes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+}
+
+#contact .ct-tapes .m-tape {
+    display: grid;
+    gap: 2px;
+    min-width: 240px;
+    padding: 20px 28px;
+}
+
+#contact .ct-tapes .m-tape:nth-child(even) {
+    background: #f9dbe3;
+}
+
+#contact .ct-tapes .m-text-5 {
+    color: var(--color-8);
+    font-size: 16px;
+}
+
+#contact .ct-tapes .m-text-6 {
+    font-size: 22px;
+}
+
+#contact .m-tape {
+    justify-items: center;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+#contact .m-tape .m-btn {
+    background: #ffffff !important;
+    color: #344c3d !important;
+    border: 1.5px solid #344c3d !important;
+    justify-content: center;
+    padding: 0 24px;
+}
+
+#contact .m-tape:nth-child(even) .m-btn {
+    background: #f9dbe3 !important;
 }
