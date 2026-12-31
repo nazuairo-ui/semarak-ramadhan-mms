@@ -8,7 +8,7 @@ app = Flask(__name__, static_folder="public", static_url_path="")
 
 APPS_SCRIPT_URL = (
     os.environ.get("APPS_SCRIPT_URL")
-    or "https://script.google.com/macros/s/AKfycbySewKBZ092GIRaHTzikVFzHxVlhjcrf-YinFJWDT3ZvCmmlTjWO4V6YB13sC7Xyfoq/exec"
+    or "https://script.google.com/macros/s/AKfycbzE8_W2ZanKBigO2dGz0eNX0uaj_Kx7LW3GAmVQ64ZgSSW3GvkAEK0AFKHIukIOD2Sb/exec"
 ).strip()
 
 
