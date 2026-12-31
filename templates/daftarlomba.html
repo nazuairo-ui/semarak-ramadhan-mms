@@ -189,7 +189,7 @@
     </main>
 
     <script>
-        const URL_SCRIPT = "{{ script_url }}";
+        const URL_SCRIPT = "{{ script_url }}".trim();
         const lomba = document.getElementById('lomba');
         const form = document.getElementById('form');
         const tombol = document.getElementById('kirim');
@@ -221,6 +221,11 @@
 
         form.addEventListener('submit', async e => {
             e.preventDefault();
+            if (!URL_SCRIPT.startsWith('https://script.google.com/')) {
+                info.className = 'pesan';
+                info.textContent = 'Konfigurasi server pendaftaran belum terhubung (URL_SCRIPT kosong).';
+                return;
+            }
             if (form.elements.setuju.value !== 'ya') {
                 info.className = 'pesan';
                 info.textContent = 'Pendaftaran hanya bisa dikirim kalau bersedia.';

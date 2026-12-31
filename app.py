@@ -6,11 +6,10 @@ load_dotenv()
 
 app = Flask(__name__, static_folder="public", static_url_path="")
 
-APPS_SCRIPT_URL = os.environ.get(
-    "APPS_SCRIPT_URL"
-)
-
-# id deploynya AKfycbySewKBZ092GIRaHTzikVFzHxVlhjcrf-YinFJWDT3ZvCmmlTjWO4V6YB13sC7Xyfoq
+APPS_SCRIPT_URL = (
+    os.environ.get("APPS_SCRIPT_URL")
+    or "https://script.google.com/macros/s/AKfycbySewKBZ092GIRaHTzikVFzHxVlhjcrf-YinFJWDT3ZvCmmlTjWO4V6YB13sC7Xyfoq/exec"
+).strip()
 
 
 @app.route("/")
